@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="tl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Game & Code Tools 2000–2026</title>
+<style>
+:root{--bg:#f6f7fb;--sf:#fff;--tx:#161a24;--mu:#5f677a;--ac:#5b5bf0;--bd:#dfe3ec;--ok:#12805c;--bad:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1117;--sf:#181b25;--tx:#eceff6;--mu:#9aa3b8;--ac:#8b8bff;--bd:#2a2f3d;--ok:#4cd1a0;--bad:#ff7b6b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,sans-serif}
+.wrap{display:flex;gap:16px;max-width:1200px;margin:0 auto;padding:16px}
+main{flex:1;min-width:0}aside{width:300px;flex:none;position:sticky;top:16px;align-self:flex-start;max-height:90vh;overflow:auto;background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:14px}
+h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;margin:12px 0 6px}p.s{color:var(--mu);margin:0 0 12px;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{border:1px solid var(--bd);background:var(--sf);color:var(--tx);padding:5px 10px;border-radius:99px;cursor:pointer;font-size:13px}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.card b{font-size:15px}.meta{display:flex;gap:6px;flex-wrap:wrap;font-size:12px}
+.tag{padding:2px 8px;border-radius:99px;border:1px solid var(--bd);color:var(--mu)}
+.Free{color:var(--ok);border-color:var(--ok)}.Paid{color:var(--bad);border-color:var(--bad)}
+.card p{margin:0;color:var(--mu);font-size:13px;flex:1}
+button.go,button.sm{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:7px 10px;cursor:pointer;font-size:13px}
+button.sm{background:transparent;color:var(--bad);border:1px solid var(--bd);padding:3px 7px;font-size:12px}
+button.sm.n{color:var(--mu)}
+.vis{font-size:12px;color:var(--ok)}
+.h{border-top:1px solid var(--bd);padding:8px 0;font-size:13px}.h a{color:var(--ac);word-break:break-all}.h .r{display:flex;gap:6px;margin-top:4px;align-items:center}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:9}
+.ov.on{display:flex}.dlg{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:18px;width:min(340px,90vw)}
+.dlg input{width:100%;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);margin:8px 0;font-size:15px}
+.dlg .e{color:var(--bad);min-height:18px;font-size:13px}.dlg .b{display:flex;gap:8px;justify-content:flex-end}
+@media(max-width:800px){.wrap{flex-direction:column-reverse}aside{width:100%;position:static;max-height:none}}
+</style></head><body>
+<div class="wrap">
+<main>
+<h1>🎮 AI Tools: Game & Code (2000–2026)</h1>
+<p class="s">Walang AI na pang-game na talagang lumabas bago ~2019, kaya ang listahan ay nagsisimula sa 2019. Lahat ng link ay may password.</p>
+<div class="chips" id="chips"></div>
+<div class="grid" id="grid"></div>
+</main>
+<aside>
+<h1 style="font-size:16px">📜 History</h1>
+<p class="s">Permanente. Kahit i-clear ang “visited” o i-refresh, nandito pa rin. Password lang ang makakapagbura.</p>
+<h2>Visited <button class="sm n" id="clrV">Alisin lahat sa visited</button></h2>
+<div id="vis" class="s"></div>
+<h2>History</h2>
+<div id="hist"></div>
+</aside>
+</div>
+<div class="ov" id="ov"><div class="dlg"><b id="dt">🔒 Password</b><input id="pw" type="password" placeholder="Ilagay ang password" autocomplete="off"><div class="e" id="er"></div><div class="b"><button class="sm n" id="cn">Kanselahin</button><button class="go" id="ok">OK</button></div></div></div>
+<script>
+const T=[
+["Claude Code / Claude","2023–2025","code","Freemium","https://claude.ai","Text-to-code at gumagawa ng playable HTML games; Claude Code para sa buong game project."],
+["ChatGPT (OpenAI)","2022","code","Freemium","https://chatgpt.com","Text-to-code para sa 2D/3D web games (Phaser, Three.js, Unity scripts)."],
+["GitHub Copilot","2021","code","Freemium","https://github.com/features/copilot","AI code assistant sa VS Code; Unity/Godot scripts."],
+["Cursor","2023","code","Freemium","https://cursor.com","AI code editor; bumuo ng buong game project mula prompt."],
+["Windsurf","2024","code","Freemium","https://windsurf.com","AI IDE na may agent para sa coding."],
+["Replit Agent","2024","code","Freemium","https://replit.com","Prompt → app/game, naka-host agad online."],
+["Bolt.new","2024","nocode","Freemium","https://bolt.new","Text-to-game/app sa browser, walang setup."],
+["Lovable","2024","nocode","Freemium","https://lovable.dev","Prompt → buong web app/game, walang code."],
+["v0 by Vercel","2023","code","Freemium","https://v0.dev","Text-to-UI/web app, pwede pang simpleng game."],
+["Rosebud AI","2023","nocode","Freemium","https://rosebud.ai","Text-to-game (2D/3D) nang walang code; may anime/realistic styles."],
+["GDevelop AI","2024","nocode","Freemium","https://gdevelop.io","No-code 2D/3D game engine na may AI assistant."],
+["Websim","2024","nocode","Free","https://websim.com","Prompt lang, may game na sa browser."],
+["Ludo.ai","2023","nocode","Freemium","https://ludo.ai","Game ideas, concept art, sprites at sound gamit AI."],
+["Google Genie 3","2025","nocode","Paid","https://deepmind.google/discover/blog/genie-3-a-new-frontier-for-world-models/","Text-to-interactive 3D world (research, limitado ang access)."],
+["Unity AI","2023","game3d","Paid","https://unity.com/ai","AI sa Unity para sa assets, code, at animation (2D/3D)."],
+["Meshy","2023","game3d","Freemium","https://www.meshy.ai","Text/Image-to-3D models, realistic o stylized."],
+["Tripo AI","2023","game3d","Freemium","https://www.tripo3d.ai","Mabilis na text/image-to-3D para sa game assets."],
+["Hunyuan3D (Tencent)","2024","game3d","Free","https://3d.hunyuan.tencent.com","Libreng image/text-to-3D, mataas ang kalidad."],
+["Luma Genie","2023","game3d","Freemium","https://lumalabs.ai/genie","Text-to-3D objects."],
+["Sloyd","2023","game3d","Freemium","https://www.sloyd.ai","Game-ready 3D props, mababang polycount."],
+["Scenario","2022","game2d","Freemium","https://www.scenario.com","Custom-trained AI para sa consistent 2D game art at sprites."],
+["Layer AI","2022","game2d","Freemium","https://www.layer.ai","Game art pipeline (2D, concept, texture)."],
+["Leonardo.ai","2022","game2d","Freemium","https://leonardo.ai","2D game assets, anime at realistic."],
+["Stable Diffusion","2022","game2d","Free","https://stability.ai","Open-source; pwedeng i-run offline para sa 2D/anime/realistic art."],
+["Midjourney","2022","anime","Paid","https://www.midjourney.com","Realistic at anime concept art, character design."],
+["NovelAI Image","2021","anime","Paid","https://novelai.net","Specialized sa anime art."],
+["Civitai","2022","anime","Free","https://civitai.com","Libreng anime/realistic models para sa Stable Diffusion."],
+["Promethean AI","2020","game3d","Paid","https://www.prometheanai.com","AI para sa pagbuo ng realistic 3D environments."],
+["Inworld AI","2021","game3d","Freemium","https://inworld.ai","AI NPCs/characters na nakikipag-usap sa laro."],
+["AI Dungeon","2019","nocode","Freemium","https://aidungeon.com","Text-based adventure game na gawa ng AI."]
+];
+const C={all:"Lahat",code:"Text-to-Code",nocode:"Text-to-Game (No Code)",game2d:"2D",game3d:"3D / Realistic",anime:"Anime"},P={all:"Lahat ng presyo",Free:"Free",Freemium:"Free + Paid",Paid:"Paid"};
+let fc="all",fp="all";
+const K="aigt_v1",PH="1h7swu4";// hashed, hindi plain text
+function hh(s){let h=5381;for(const c of s)h=((h<<5)+h+c.charCodeAt(0))>>>0;let g=7;for(const c of s)g=(g*31+c.charCodeAt(0)+h)>>>0;return h.toString(36)+g.toString(36)}
+const PW=hh("codegeas");
+function ld(){try{const d=JSON.parse(localStorage.getItem(K));if(d&&d.h)return d}catch(e){}return{h:[],v:[]}}
+function sv(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+let S=ld();
+const $=id=>document.getElementById(id);
+let cb=null;
+function ask(title,fn){$("dt").textContent=title;$("pw").value="";$("er").textContent="";$("ov").classList.add("on");cb=fn;setTimeout(()=>$("pw").focus(),50)}
+function close(){$("ov").classList.remove("on");cb=null}
+$("ok").onclick=()=>{if(hh($("pw").value)===PW){const f=cb;close();f&&f()}else{$("er").textContent="❌ Maling password.";$("pw").value=""}};
+$("pw").onkeydown=e=>{if(e.key==="Enter")$("ok").click()};
+$("cn").onclick=close;
+function chips(){$("chips").innerHTML="";for(const[k,v]of Object.entries(C))mk(v,fc===k,()=>{fc=k;render()});for(const[k,v]of Object.entries(P))mk(v,fp===k,()=>{fp=k;render()})}
+function mk(t,on,f){const b=document.createElement("button");b.className="chip"+(on?" on":"");b.textContent=t;b.onclick=f;$("chips").appendChild(b)}
+function openL(t){ask("🔒 Password para buksan: "+t[0],()=>{
+ if(!S.h.find(x=>x.u===t[4]))S.h.unshift({n:t[0],u:t[4],d:new Date().toLocaleString()});
+ if(!S.v.includes(t[4]))S.v.push(t[4]);sv();render();window.open(t[4],"_blank","noopener")})}
+function render(){chips();const g=$("grid");g.innerHTML="";
+ T.filter(t=>(fc==="all"||t[2]===fc)&&(fp==="all"||t[3]===fp||(fp==="Freemium"&&t[3]==="Free"))).forEach(t=>{
+ const d=document.createElement("div");d.className="card";
+ d.innerHTML=`<b></b><div class="meta"><span class="tag">${t[1]}</span><span class="tag ${t[3]==="Paid"?"Paid":"Free"}">${t[3]==="Freemium"?"Free + Paid":t[3]}</span><span class="tag">${C[t[2]]}</span></div><p></p>`;
+ d.querySelector("b").textContent=t[0];d.querySelector("p").textContent=t[5];
+ if(S.v.includes(t[4])){const s=document.createElement("span");s.className="vis";s.textContent="✓ Visited";d.appendChild(s)}
+ const b=document.createElement("button");b.className="go";b.textContent="🔒 Buksan";b.onclick=()=>openL(t);d.appendChild(b);g.appendChild(d)});
+ $("vis").textContent=S.v.length?S.v.length+" link ang naka-visited":"Wala pa.";
+ const h=$("hist");h.innerHTML=S.h.length?"":'<p class="s">Walang history pa.</p>';
+ S.h.forEach(x=>{const e=document.createElement("div");e.className="h";
+ const a=document.createElement("a");a.textContent=x.n;a.href="#";a.onclick=ev=>{ev.preventDefault();openL([x.n,"","","",x.u])};
+ const m=document.createElement("div");m.className="s";m.style.margin="0";m.textContent=x.d;
+ const r=document.createElement("div");r.className="r";
+ const db=document.createElement("button");db.className="sm";db.textContent="🗑 Burahin (password)";
+ db.onclick=()=>ask("🔒 Password para burahin",()=>{S.h=S.h.filter(y=>y.u!==x.u);sv();render()});
+ r.appendChild(db);e.append(a,m,r);h.appendChild(e)})}
+$("clrV").onclick=()=>{S.v=[];sv();render()};
+render();
+</script></body></html>
